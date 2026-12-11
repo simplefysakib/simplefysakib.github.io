@@ -314,7 +314,7 @@ tbody th .dot { display: flex; width: fit-content; }
 @media (pointer: coarse), (max-width: 599px) { .btn { min-height: var(--tap); padding-inline: 14px; } }
 
 /* A button that asks Hark is the page's primary capsule. Once it sends, Hark
-   writes a check and "Sent to Hark" into it, and it turns secondary. A press
+   writes a check and "Sent" into it, and it turns secondary. A press
    that does not send shows a short notice in place of its words for a moment. */
 .btn[data-sf-action] {
   justify-content: center;
