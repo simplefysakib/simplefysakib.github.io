@@ -1,1 +1,712 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>simplefysakib</title></head><body><h1>simplefysakib</h1><p>Android apps: <a href="https://klipora.sites.tab.bot/">Klipora AI</a> and FastShare.</p></body></html>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08081a" />
+    <title>Simplefy · Free Android Apps & Games</title>
+    <link rel="icon" href="favicon.png" />
+    <meta name="description" content="Download free Android apps and games by Simplefy. Direct, fast APK downloads." />
+    <meta name="description" content="Free Android apps and games by Simplefy. Direct, fast downloads, no redirects." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="hero.css" />
+    <style>
+      :root {
+        --x-bg: #08081a;
+        --x-sheet: #11112a;
+        --x-indigo: #4338ca;
+        --x-violet: #6d28d9;
+        --x-cyan: #22d3ee;
+        --x-cyan-deep: #0e7490;
+        --x-grad: linear-gradient(120deg, var(--x-violet) 0%, var(--x-indigo) 45%, var(--x-cyan-deep) 100%);
+        --x-grad-bright: linear-gradient(120deg, #8b5cf6, #6366f1 45%, var(--x-cyan));
+        --x-glass: linear-gradient(180deg, rgb(255 255 255 / 0.065), rgb(255 255 255 / 0.025));
+        --x-glow: 0 10px 30px -10px rgb(34 211 238 / 0.45), 0 6px 20px -8px rgb(109 40 217 / 0.6);
+        --x-head-h: 116px;
+      }
+      @media (min-width: 761px) { :root { --x-head-h: 72px; } }
+      body {
+        background:
+          radial-gradient(900px 520px at 85% -120px, rgb(34 211 238 / 0.16), transparent 70%),
+          radial-gradient(800px 600px at -10% 0, rgb(109 40 217 / 0.28), transparent 70%),
+          var(--x-bg);
+        background-repeat: no-repeat;
+        color: var(--text-primary);
+      }
+      html.x-lock, html.x-lock body { overflow: hidden; }
+      section[id] { scroll-margin-top: calc(var(--x-head-h) + 12px); }
+      [hidden] { display: none !important; }
+
+      /* Top bar */
+      .x-bar {
+        position: sticky; top: 0; z-index: 50;
+        background: rgb(8 8 26 / 0.72);
+        -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+        border-bottom: 1px solid var(--stroke-secondary);
+      }
+      .x-bar__in {
+        max-width: var(--page-max); margin: 0 auto; padding: 10px var(--gutter);
+        display: grid; grid-template-columns: auto 1fr; grid-template-areas: "logo nav" "search search";
+        align-items: center; gap: 10px 12px;
+      }
+      @media (min-width: 761px) {
+        .x-bar__in { grid-template-columns: auto auto 1fr; grid-template-areas: "logo nav search"; padding-block: 14px; }
+      }
+      .x-logo { grid-area: logo; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: var(--tap); font: var(--weight-bold) 20px/1 var(--sans); letter-spacing: -0.02em; }
+      .x-glyph { width: 30px; height: 30px; border-radius: 9px; background: var(--x-grad-bright); display: grid; place-items: center; box-shadow: var(--x-glow); flex: none; }
+      .x-glyph svg { width: 16px; height: 16px; }
+      .x-navlinks { grid-area: nav; display: flex; justify-content: flex-end; gap: 4px; }
+      .x-navlinks a { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0 14px; border-radius: var(--r-pill); text-decoration: none; font: var(--type-label); color: var(--text-secondary); transition: color var(--dur-quick), background var(--dur-quick); }
+      .x-navlinks a:hover { color: var(--text-primary); background: #1a1a36; }
+      .x-search { grid-area: search; position: relative; margin: 0; }
+      @media (min-width: 761px) { .x-search { justify-self: end; width: min(340px, 100%); } }
+      .x-search svg { position: absolute; left: 14px; top: 50%; translate: 0 -50%; width: 18px; height: 18px; color: var(--text-secondary); pointer-events: none; }
+      .x-search input {
+        width: 100%; min-height: var(--tap); padding: 0 14px 0 42px; border-radius: var(--r-pill);
+        border: 1px solid var(--stroke-primary); background: #16162e; color: var(--text-primary);
+        font: var(--weight-regular) 16px/1.3 var(--sans); outline: none; transition: border-color var(--dur-quick), box-shadow var(--dur-quick);
+        -webkit-appearance: none; appearance: none;
+      }
+      .x-search input::placeholder { color: var(--text-secondary); }
+      .x-search input:focus { border-color: rgb(34 211 238 / 0.6); box-shadow: 0 0 0 3px rgb(34 211 238 / 0.18); }
+
+      .x-wrap { max-width: var(--page-max); margin: 0 auto; padding: 0 var(--gutter) 40px; display: grid; gap: 40px; min-width: 0; }
+
+      /* Hero */
+      .x-hero { padding-top: 36px; display: grid; gap: 18px; }
+      .x-hero h1 { font: var(--weight-bold) clamp(32px, 8.5vw, 60px)/1.05 var(--sans); letter-spacing: -0.035em; max-width: 16ch; }
+      .x-hero h1 em { font-style: normal; color: var(--x-cyan); }
+      .x-hero__sub { font: var(--weight-regular) var(--size-lede)/1.45 var(--sans); color: var(--text-secondary); max-width: 46ch; }
+      .x-row { display: flex; flex-wrap: wrap; gap: 10px; }
+      .x-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font: var(--type-label); color: var(--text-secondary); }
+      .x-stats span { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--r-pill); border: 1px solid var(--stroke-primary); background: #14142c; }
+      .x-stats b { color: var(--text-primary); font-weight: var(--weight-bold); }
+
+      /* Buttons */
+      .x-btn, .x-dl {
+        position: relative; overflow: hidden; isolation: isolate;
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 0 20px; border-radius: var(--r-m); border: 1px solid transparent;
+        font: var(--weight-bold) var(--size-body)/1.2 var(--sans); text-decoration: none; cursor: pointer;
+        -webkit-tap-highlight-color: transparent; user-select: none;
+        transition: transform var(--dur-quick) var(--ease-out), box-shadow .25s var(--ease-out), background-color .25s, filter .25s;
+      }
+      .x-btn:active, .x-dl:active { transform: scale(0.97); }
+      .x-btn svg, .x-dl svg { width: 18px; height: 18px; flex: none; }
+      .x-btn--primary, .x-dl { background: var(--x-grad); color: #fff; box-shadow: var(--x-glow); }
+      .x-btn--ghost { background: #1a1a36; border-color: var(--stroke-primary); color: var(--text-primary); }
+      @media (hover: hover) {
+        .x-btn--primary:hover, .x-dl:hover { filter: brightness(1.12); }
+        .x-btn--ghost:hover { background: #232344; }
+      }
+      .x-dl { width: 100%; }
+      .x-dl.is-done { background: var(--fill-system-green); box-shadow: 0 10px 30px -12px rgb(0 166 101 / 0.7); }
+      .x-dl.is-done span { font-weight: var(--weight-medium); }
+      .x-ripple { position: absolute; z-index: -1; border-radius: 50%; background: rgb(255 255 255 / 0.35); transform: scale(0); animation: x-ripple 0.6s var(--ease-out) forwards; pointer-events: none; }
+      @keyframes x-ripple { to { transform: scale(1); opacity: 0; } }
+
+      /* Featured */
+      .x-feature {
+        position: relative; border-radius: var(--r-xl); overflow: hidden; border: 1px solid var(--stroke-primary);
+        background: var(--x-sheet); display: grid;
+      }
+      .x-feature__img { width: 100%; height: auto; aspect-ratio: 1192 / 671; object-fit: cover; }
+      .x-feature__body { padding: 20px; display: grid; gap: 12px; background: var(--x-glass); }
+      .x-feature__top { display: flex; align-items: center; gap: 14px; }
+      .x-eyebrow { font: var(--type-tag); letter-spacing: 0.08em; text-transform: uppercase; color: var(--x-cyan); }
+      .x-feature h2 { font: var(--weight-bold) clamp(26px, 5vw, 40px)/1.05 var(--sans); letter-spacing: -0.03em; }
+      .x-feature__tag { font: var(--weight-regular) var(--size-prose)/1.4 var(--sans); color: var(--text-secondary); }
+      .x-feature .x-dl { min-height: 56px; font-size: var(--size-prose); }
+      .x-feature .x-row > * { flex: 1 1 200px; }
+      @media (min-width: 900px) {
+        .x-feature { min-height: 440px; }
+        .x-feature__img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+        .x-feature::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 8 26 / 0.94) 0%, rgb(8 8 26 / 0.7) 40%, transparent 72%); }
+        .x-feature__body { position: relative; z-index: 1; align-self: end; max-width: 480px; padding: 36px; background: none; }
+        .x-feature__tag { color: var(--hero-text-muted); }
+      }
+
+      /* Sections and cards */
+      .x-sec { display: grid; gap: 16px; }
+      .x-sec__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+      .x-sec__head h2 { font: var(--weight-bold) var(--size-title)/1.1 var(--sans); letter-spacing: -0.025em; }
+      .x-sec__head p { font: var(--type-small); color: var(--text-secondary); }
+      .x-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      @media (min-width: 600px) { .x-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (min-width: 900px) { .x-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+      .x-card {
+        display: flex; flex-direction: column; justify-content: space-between; gap: 14px; padding: 16px;
+        border-radius: var(--r-l); background: var(--x-glass); border: 1px solid var(--stroke-primary);
+        cursor: pointer; min-width: 0;
+        transition: transform 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), border-color 0.3s;
+      }
+      @media (hover: hover) {
+        .x-card:hover { transform: translateY(-4px); border-color: rgb(139 92 246 / 0.45); box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.7), 0 0 0 1px rgb(34 211 238 / 0.12); }
+      }
+      .x-card__open {
+        appearance: none; background: none; border: 0; padding: 0; margin: 0; color: inherit; font: inherit; text-align: left; cursor: pointer;
+        display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: start; width: 100%; border-radius: var(--r-s);
+      }
+      .x-icon { width: 64px; height: 64px; border-radius: 22%; object-fit: cover; background: var(--fill-tertiary); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 6px 16px -6px rgb(0 0 0 / 0.6); }
+      .x-icon--lg { width: 76px; height: 76px; }
+      .x-card__info { display: grid; gap: 5px; min-width: 0; }
+      .x-card__top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+      .x-card__name { font: var(--weight-bold) 17px/1.2 var(--sans); letter-spacing: -0.01em; overflow-wrap: anywhere; }
+      .x-chip { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: var(--r-pill); font: var(--type-tag); color: var(--x-cyan); background: #0b2433; border: 1px solid #1a4f60; white-space: nowrap; }
+      .x-card__tag { font: var(--type-small); color: var(--text-primary); opacity: 0.86; }
+      .x-card__meta { font: var(--type-caption); color: var(--text-secondary); }
+      .x-empty { padding: 32px 20px; border-radius: var(--r-l); border: 1px dashed var(--stroke-primary); text-align: center; color: var(--text-secondary); }
+      body.x-searching .x-hide-on-search { display: none; }
+
+      /* Reveal on scroll: only once the script runs, so the page shows without it */
+      .x-js .x-reveal { opacity: 0; translate: 0 18px; transition: opacity 0.6s var(--ease-out), translate 0.6s var(--ease-out); }
+      .x-js .x-reveal.is-in { opacity: 1; translate: 0 0; }
+
+      /* Detail sheet */
+      .x-modal { position: fixed; inset: 0; z-index: 100; display: flex; align-items: flex-end; justify-content: center; }
+      .x-modal__backdrop { position: absolute; inset: 0; background: rgb(3 3 12 / 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity 0.3s var(--ease-out); }
+      .x-sheet {
+        position: relative; width: 100%; max-width: 680px; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
+        background: linear-gradient(180deg, #17173a, var(--x-sheet) 220px); border: 1px solid var(--stroke-primary); border-bottom: 0;
+        border-radius: var(--r-l) var(--r-l) 0 0; padding: 12px 18px calc(28px + env(safe-area-inset-bottom));
+        display: grid; gap: 18px; outline: none;
+        transform: translateY(100%); transition: transform 0.36s var(--ease-out);
+      }
+      .x-modal.is-open .x-modal__backdrop { opacity: 1; }
+      .x-modal.is-open .x-sheet { transform: none; }
+      .x-sheet::before { content: ""; justify-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--stroke-primary); }
+      @media (min-width: 761px) {
+        .x-modal { align-items: center; padding: 24px; }
+        .x-sheet { border-radius: var(--r-xl); border-bottom: 1px solid var(--stroke-primary); max-height: 88vh; padding: 28px; opacity: 0; transform: translateY(20px) scale(0.97); transition: transform 0.36s var(--ease-out), opacity 0.3s var(--ease-out); }
+        .x-sheet::before { display: none; }
+        .x-modal.is-open .x-sheet { opacity: 1; }
+      }
+      .x-close { position: absolute; top: 10px; right: 10px; width: var(--tap); height: var(--tap); border-radius: 50%; border: 1px solid var(--stroke-primary); background: #1f1f3e; color: var(--text-primary); display: grid; place-items: center; cursor: pointer; transition: background var(--dur-quick); z-index: 2; }
+      .x-close:hover { background: #2a2a4a; }
+      .x-close svg { width: 18px; height: 18px; }
+      .x-sheet__head { display: flex; align-items: center; gap: 16px; padding-right: 48px; }
+      .x-sheet__head h2 { font: var(--weight-bold) clamp(22px, 5vw, 28px)/1.1 var(--sans); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+      .x-sheet__head p { margin-top: 4px; font: var(--type-small); color: var(--text-secondary); }
+      .x-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 0; border-radius: var(--r-m); overflow: hidden; background: var(--stroke-secondary); border: 1px solid var(--stroke-secondary); }
+      @media (min-width: 600px) { .x-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+      .x-facts div { background: var(--x-sheet); padding: 10px 12px; min-width: 0; }
+      .x-facts dt { font: var(--type-caption); color: var(--text-secondary); }
+      .x-facts dd { margin: 2px 0 0; font: var(--type-body-strong); overflow-wrap: anywhere; }
+      .x-sheet .x-dl { min-height: 54px; }
+      .x-gal { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -18px; padding: 2px 18px 8px; scroll-padding-inline: 18px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+      @media (min-width: 761px) { .x-gal { margin-inline: -28px; padding-inline: 28px; scroll-padding-inline: 28px; } }
+      .x-gal > div { display: contents; }
+      .x-gal img { flex: none; height: 320px; width: auto; max-width: none; scroll-snap-align: start; border-radius: var(--r-m); border: 1px solid var(--stroke-primary); background: var(--fill-tertiary); object-fit: cover; }
+      .x-gal img.x-wide { width: min(84vw, 560px); height: auto; align-self: center; }
+      .x-gal img.x-square { width: min(84vw, 320px); height: auto; aspect-ratio: 1; align-self: center; }
+      .x-block h3 { font: var(--weight-bold) var(--size-heading)/1.2 var(--sans); letter-spacing: -0.01em; margin-bottom: 8px; }
+      .x-pre { white-space: pre-line; font: var(--weight-regular) var(--size-body)/1.55 var(--sans); color: var(--text-primary); opacity: 0.9; overflow-wrap: anywhere; }
+      .x-new { padding: 14px 16px; border-radius: var(--r-m); background: #0f1e30; border: 1px solid #1a4258; }
+      .x-desc { position: relative; }
+      .x-desc.is-clamped { max-height: 240px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent); mask-image: linear-gradient(180deg, #000 60%, transparent); }
+      .x-more { margin-top: 8px; appearance: none; background: none; border: 0; padding: 0 2px; min-height: var(--tap); color: var(--x-cyan); font: var(--type-label); cursor: pointer; }
+
+      /* Footer */
+      .x-foot { border-top: 1px solid var(--stroke-secondary); padding: 28px var(--gutter) calc(32px + env(safe-area-inset-bottom)); text-align: center; display: grid; gap: 8px; }
+      .x-foot p { font: var(--type-small); color: var(--text-secondary); }
+      .x-foot p:first-child { color: var(--text-primary); }
+
+      @media (prefers-reduced-motion: reduce) {
+        .x-js .x-reveal { opacity: 1; translate: none; transition: none; }
+        .x-card, .x-btn, .x-dl, .x-sheet, .x-modal__backdrop { transition: none; }
+        .x-card:hover { transform: none; }
+        .x-btn:active, .x-dl:active { transform: none; }
+        .x-ripple { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page" id="top" style="max-width:none;padding:0;gap:0;display:block">
+      <header class="x-bar">
+        <div class="x-bar__in">
+          <a class="x-logo" href="#top" aria-label="Simplefy home">
+            <span class="x-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13.5 2 5 13.2h5.6L9.8 22 19 10.4h-5.7L13.5 2Z"/></svg></span>
+            Simplefy
+          </a>
+          <nav class="x-navlinks" aria-label="Sections">
+            <a href="#games">Games</a>
+            <a href="#apps">Apps</a>
+          </nav>
+          <form class="x-search" role="search" onsubmit="return false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="x-q" type="search" placeholder="Search apps and games" aria-label="Search by name or category" autocomplete="off" enterkeyhint="search" />
+          </form>
+        </div>
+      </header>
+
+      <main class="x-wrap">
+        <section class="x-hero x-hide-on-search" aria-labelledby="x-h1">
+          <h1 id="x-h1" class="x-reveal">Simplefy — <em>Apps &amp; Games</em>, one tap away.</h1>
+          <p class="x-hero__sub x-reveal">Free Android apps and games by Simplefy. Direct, fast downloads — no redirects.</p>
+          <div class="x-row x-reveal">
+            <a class="x-btn x-btn--primary" href="#games">Browse Games</a>
+            <a class="x-btn x-btn--ghost" href="#apps">Browse Apps</a>
+          </div>
+          <p class="x-stats x-reveal" aria-label="Catalog">
+            <span><b id="x-n-games">2</b> Games</span><span><b id="x-n-apps">9</b> Apps</span><span><b>Free</b></span>
+          </p>
+        </section>
+
+        <section class="x-feature x-reveal x-hide-on-search" id="featured" aria-labelledby="x-feat-name">
+          <img class="x-feature__img" src="275r348355_s0.jpg" alt="Sarkata key art: the headless Sarkata in the haunted haveli" width="1192" height="671" fetchpriority="high" />
+          <div class="x-feature__body">
+            <p class="x-eyebrow">Featured game</p>
+            <div class="x-feature__top">
+              <img class="x-icon x-icon--lg" src="275r348355_icon.png" alt="Sarkata icon" width="76" height="76" />
+              <div>
+                <h2 id="x-feat-name">Sarkata</h2>
+                <p class="x-card__meta">v5.7.0 · 125.7 MB · Android 7.0+</p>
+              </div>
+            </div>
+            <p class="x-feature__tag">Stealth horror escape game in a haunted haveli</p>
+            <div class="x-row">
+              <a class="x-dl" href="https://drive.usercontent.google.com/download?id=1IddZapTRZOIAeS6_wkweG-hNwdrrZO6l&export=download&confirm=t" download="Sarkata-5.7.0.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 125.7 MB</span></a>
+              <button class="x-btn x-btn--ghost" type="button" data-open="275r348355" aria-haspopup="dialog">Details</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="x-sec" id="games" aria-labelledby="x-games-h">
+          <div class="x-sec__head"><h2 id="x-games-h">Games</h2></div>
+          <div class="x-grid">
+            <article class="x-card x-reveal" data-id="275r348355" data-search="sarkata games">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="275r348355_icon.png" alt="Sarkata icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">Sarkata</span><span class="x-chip">Games</span></span>
+                  <span class="x-card__tag">Stealth horror escape game in a haunted haveli</span>
+                  <span class="x-card__meta">v5.7.0 · 125.7 MB · Android 7.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="https://drive.usercontent.google.com/download?id=1IddZapTRZOIAeS6_wkweG-hNwdrrZO6l&export=download&confirm=t" download="Sarkata-5.7.0.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 125.7 MB</span></a>
+            </article>
+            <article class="x-card x-reveal" data-id="e5er252366" data-search="funplay arena games">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="e5er252366_icon.png" alt="FunPlay Arena icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">FunPlay Arena</span><span class="x-chip">Games</span></span>
+                  <span class="x-card__tag">Free mini game collection with no ads.</span>
+                  <span class="x-card__meta">v1.0.0 · 26.2 MB · Android 7.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="apk/FunPlay-Arena-1.0.0.apk" download="FunPlay-Arena-1.0.0.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 26.2 MB</span></a>
+            </article>
+          </div>
+        </section>
+
+        <section class="x-sec" id="apps" aria-labelledby="x-apps-h">
+          <div class="x-sec__head"><h2 id="x-apps-h">Apps</h2></div>
+          <div class="x-grid">
+            <article class="x-card x-reveal" data-id="6c6r341350" data-search="klipora ai">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="6c6r341350_icon.png" alt="Klipora icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">Klipora</span><span class="x-chip">AI</span></span>
+                  <span class="x-card__tag">Turn long videos into AI-selected captioned clips</span>
+                  <span class="x-card__meta">v6.1 · 126.9 MB · Android 7.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="https://drive.usercontent.google.com/download?id=1mehcRDzix2P1Rp_k0lh9jPd7gnZvO_Rc&export=download&confirm=t" download="Klipora-6.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 126.9 MB</span></a>
+            </article>
+            <article class="x-card x-reveal" data-id="13br337547" data-search="capify ai ai">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="13br337547_icon.png" alt="Capify AI icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">Capify AI</span><span class="x-chip">AI</span></span>
+                  <span class="x-card__tag">Generate and style synchronized captions for videos</span>
+                  <span class="x-card__meta">v1.0 · 95.8 MB · Android 7.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="apk/Capify-AI-1.0.apk" download="Capify-AI-1.0.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 95.8 MB</span></a>
+            </article>
+            <article class="x-card x-reveal" data-id="556r342072" data-search="tubevolt-yt downloader tools">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="556r342072_icon.png" alt="TubeVolt-Yt Downloader icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">TubeVolt-Yt Downloader</span><span class="x-chip">Tools</span></span>
+                  <span class="x-card__tag">Download videos and audio for offline playback.</span>
+                  <span class="x-card__meta">v1.0.0 · 104.0 MB · Android 7.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="https://drive.usercontent.google.com/download?id=1DqmEdgKbKmSzwMRMua_ZPeBuzmBdVy9f&export=download&confirm=t" download="TubeVolt-Yt-Downloader-1.0.0.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 104.0 MB</span></a>
+            </article>
+            <article class="x-card x-reveal" data-id="030r329283" data-search="fastshare tools">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="030r329283_icon.png" alt="FastShare icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">FastShare</span><span class="x-chip">Tools</span></span>
+                  <span class="x-card__tag">Offline peer-to-peer file transfer tool.</span>
+                  <span class="x-card__meta">v1.1 · 15.0 MB · Android 7.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="apk/FastShare-1.1.apk" download="FastShare-1.1.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 15.0 MB</span></a>
+            </article>
+            <article class="x-card x-reveal" data-id="ee9r291255" data-search="kwai downloader pro tools">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="ee9r291255_icon.png" alt="Kwai Downloader Pro icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">Kwai Downloader Pro</span><span class="x-chip">Tools</span></span>
+                  <span class="x-card__tag">Download Kuaishou videos in HD quality fast.</span>
+                  <span class="x-card__meta">v1.0 · 14.3 MB · Android 7.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="apk/Kwai-Downloader-Pro-1.0.apk" download="Kwai-Downloader-Pro-1.0.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 14.3 MB</span></a>
+            </article>
+            <article class="x-card x-reveal" data-id="8d2r272564" data-search="walkietalkie communication">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="8d2r272564_icon.png" alt="WalkieTalkie icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">WalkieTalkie</span><span class="x-chip">Communication</span></span>
+                  <span class="x-card__tag">Simple push-to-talk voice chat for groups.</span>
+                  <span class="x-card__meta">v1.0 · 5.1 MB · Android 8.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="apk/WalkieTalkie-1.0.apk" download="WalkieTalkie-1.0.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 5.1 MB</span></a>
+            </article>
+            <article class="x-card x-reveal" data-id="024r268957" data-search="secureapp tools">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="024r268957_icon.png" alt="SecureApp icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">SecureApp</span><span class="x-chip">Tools</span></span>
+                  <span class="x-card__tag">Lock apps with PIN and capture intruders</span>
+                  <span class="x-card__meta">v2.2 · 1.9 MB · Android 5.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="apk/SecureApp-2.2.apk" download="SecureApp-2.2.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 1.9 MB</span></a>
+            </article>
+            <article class="x-card x-reveal" data-id="28ar268953" data-search="calculator tools">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="28ar268953_icon.png" alt="Calculator icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">Calculator</span><span class="x-chip">Tools</span></span>
+                  <span class="x-card__tag">Secret calculator vault to hide private photos and videos.</span>
+                  <span class="x-card__meta">v1.0 · 1.0 MB · Android 5.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="apk/Calculator-1.0.apk" download="Calculator-1.0.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 1.0 MB</span></a>
+            </article>
+            <article class="x-card x-reveal" data-id="52dr241311" data-search="tap counter games">
+              <button class="x-card__open" type="button" aria-haspopup="dialog">
+                <img class="x-icon" src="52dr241311_icon.png" alt="Tap Counter icon" width="64" height="64" loading="lazy" />
+                <span class="x-card__info">
+                  <span class="x-card__top"><span class="x-card__name">Tap Counter</span><span class="x-chip">Games</span></span>
+                  <span class="x-card__tag">Count taps with a simple counter</span>
+                  <span class="x-card__meta">v1.2.0 · 11.2 MB · Android 7.0+</span>
+                </span>
+              </button>
+              <a class="x-dl" href="apk/Tap-Counter-1.2.0.apk" download="Tap-Counter-1.2.0.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg><span>Download APK · 11.2 MB</span></a>
+            </article>
+          </div>
+        </section>
+
+        <p class="x-empty" id="x-empty" hidden>No apps or games match your search.</p>
+      </main>
+
+      <footer class="x-foot">
+        <p>© 2026 Simplefy. All apps are free.</p>
+        <p>Allow 'Install unknown apps' for Chrome to install APKs.</p>
+      </footer>
+    </div>
+
+    <div class="x-modal" id="x-modal" hidden>
+      <div class="x-modal__backdrop" data-close></div>
+      <div class="x-sheet" role="dialog" aria-modal="true" aria-labelledby="x-m-name" tabindex="-1">
+        <button class="x-close" type="button" data-close aria-label="Close details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="x-sheet__head">
+          <div id="x-m-icon"></div>
+          <div>
+            <h2 id="x-m-name"></h2>
+            <p id="x-m-tag"></p>
+          </div>
+        </div>
+        <dl class="x-facts">
+          <div><dt>Version</dt><dd id="x-m-ver"></dd></div>
+          <div><dt>Size</dt><dd id="x-m-size"></dd></div>
+          <div><dt>Category</dt><dd id="x-m-cat"></dd></div>
+          <div><dt>Requires</dt><dd id="x-m-and"></dd></div>
+        </dl>
+        <div id="x-m-dl"></div>
+        <div class="x-gal" id="x-m-gal" aria-label="Screenshots" tabindex="0"></div>
+        <div class="x-block">
+          <h3>What's new</h3>
+          <p class="x-pre x-new" id="x-m-new"></p>
+        </div>
+        <div class="x-block">
+          <h3>About this app</h3>
+          <div class="x-desc" id="x-m-desc"><p class="x-pre" id="x-m-desc-text"></p></div>
+          <button class="x-more" id="x-m-more" type="button" aria-controls="x-m-desc" aria-expanded="false" hidden>Read more</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="x-bank" hidden>
+      <div data-for="275r348355">
+        <img class="x-wide" src="275r348355_s0.jpg" alt="Sarkata screenshot 1" width="1192" height="671" loading="lazy" />
+      </div>
+      <div data-for="e5er252366">
+        <img class="x-square" src="e5er252366_s0.jpg" alt="FunPlay Arena screenshot 1" width="894" height="894" loading="lazy" />
+        <img class="x-square" src="e5er252366_s1.jpg" alt="FunPlay Arena screenshot 2" width="894" height="894" loading="lazy" />
+        <img class="x-square" src="e5er252366_s2.jpg" alt="FunPlay Arena screenshot 3" width="894" height="894" loading="lazy" />
+      </div>
+      <div data-for="6c6r341350">
+        <img src="6c6r341350_s0.jpg" alt="Klipora screenshot 1" width="404" height="900" loading="lazy" />
+        <img src="6c6r341350_s1.jpg" alt="Klipora screenshot 2" width="502" height="900" loading="lazy" />
+        <img src="6c6r341350_s2.jpg" alt="Klipora screenshot 3" width="502" height="900" loading="lazy" />
+        <img src="6c6r341350_s3.jpg" alt="Klipora screenshot 4" width="502" height="900" loading="lazy" />
+      </div>
+      <div data-for="13br337547">
+        <img src="13br337547_s0.jpg" alt="Capify AI screenshot 1" width="506" height="900" loading="lazy" />
+        <img src="13br337547_s1.jpg" alt="Capify AI screenshot 2" width="506" height="900" loading="lazy" />
+        <img src="13br337547_s2.jpg" alt="Capify AI screenshot 3" width="506" height="900" loading="lazy" />
+      </div>
+      <div data-for="556r342072">
+        <img src="556r342072_s0.jpg" alt="TubeVolt-Yt Downloader screenshot 1" width="502" height="900" loading="lazy" />
+        <img src="556r342072_s1.jpg" alt="TubeVolt-Yt Downloader screenshot 2" width="502" height="900" loading="lazy" />
+        <img src="556r342072_s2.jpg" alt="TubeVolt-Yt Downloader screenshot 3" width="502" height="900" loading="lazy" />
+      </div>
+      <div data-for="030r329283">
+        <img src="030r329283_s0.jpg" alt="FastShare screenshot 1" width="502" height="900" loading="lazy" />
+        <img src="030r329283_s1.jpg" alt="FastShare screenshot 2" width="502" height="900" loading="lazy" />
+        <img src="030r329283_s2.jpg" alt="FastShare screenshot 3" width="502" height="900" loading="lazy" />
+      </div>
+      <div data-for="ee9r291255">
+        <img src="ee9r291255_s0.jpg" alt="Kwai Downloader Pro screenshot 1" width="415" height="900" loading="lazy" />
+        <img src="ee9r291255_s1.jpg" alt="Kwai Downloader Pro screenshot 2" width="434" height="900" loading="lazy" />
+        <img src="ee9r291255_s2.jpg" alt="Kwai Downloader Pro screenshot 3" width="422" height="900" loading="lazy" />
+      </div>
+      <div data-for="8d2r272564">
+        <img src="8d2r272564_s0.jpg" alt="WalkieTalkie screenshot 1" width="502" height="900" loading="lazy" />
+        <img src="8d2r272564_s1.jpg" alt="WalkieTalkie screenshot 2" width="502" height="900" loading="lazy" />
+        <img src="8d2r272564_s2.jpg" alt="WalkieTalkie screenshot 3" width="502" height="900" loading="lazy" />
+      </div>
+      <div data-for="024r268957">
+        <img class="x-square" src="024r268957_s0.jpg" alt="SecureApp screenshot 1" width="894" height="894" loading="lazy" />
+        <img class="x-wide" src="024r268957_s1.jpg" alt="SecureApp screenshot 2" width="900" height="491" loading="lazy" />
+        <img class="x-square" src="024r268957_s2.jpg" alt="SecureApp screenshot 3" width="894" height="894" loading="lazy" />
+      </div>
+      <div data-for="28ar268953">
+        <img class="x-wide" src="28ar268953_s0.jpg" alt="Calculator screenshot 1" width="900" height="491" loading="lazy" />
+        <img class="x-wide" src="28ar268953_s1.jpg" alt="Calculator screenshot 2" width="900" height="491" loading="lazy" />
+        <img class="x-wide" src="28ar268953_s2.jpg" alt="Calculator screenshot 3" width="900" height="491" loading="lazy" />
+      </div>
+    </div>
+
+    <script type="application/json" id="catalog">[{"id":"275r348355","name":"Sarkata","section":"Games","category":"Games","version":"5.7.0","size_bytes":131838545,"size":"125.7 MB","min_android":"7.0","package":"com.hark.sarkata","tagline":"Stealth horror escape game in a haunted haveli","whats_new":"Major Lag Fix","description":"Rajgarh Haveli. No one has ever returned from this place in forty years.\n\nYou are a YouTuber who came here to capture so[{"id": "275r348355", "name": "Sarkata", "section": "Games", "category": "Games", "version": "5.7.0", "size_bytes": 131838545, "size": "125.7 MB", "min_android": "7.0", "package": "com.hark.sarkata", "tagline": "Stealth horror escape game in a haunted haveli", "whats_new": "Major Lag Fix", "description": "Rajgarh Haveli. No one has ever returned from this place in forty years.\n\nYou are a YouTuber who came here to capture some footage for your channel. But things take a terrifying turn when the doors suddenly lock behind you.\n\nThakur Bhairav Singh sacrificed villagers in exchange for power. Eventually, the villagers beheaded him at the village well. Now, his headless body, known as Sarkata, roams the haveli every night. He has no eyes, but he can hear every footstep, every door, and every object that falls.\n\nHOW TO PLAY\n\n- Move carefully. Every sound you make could reveal your location.\n- Search for keys, a hammer, fuses, a lighter, and a crowbar.\n- Read old letters. They contain clues to your escape.\n- Got caught? You will wake up the next day. But you only have 5 days to escape.\n\nFEATURES\n\n- Explore an authentic two-story Rajasthani haveli with 22 rooms.\n- Random item locations for a different experience every time.\n- Hide inside wardrobes and under beds.\n- Use holy water to temporarily stop Sarkata.\n- Discover the revolver in the Armoury and uncover the secret of the Kaal Kothri (Dark Cell).\n- 5 difficulty levels: Practice, Easy, Normal, Hard, and Extreme.\n- Hindi and English voice acting, subtitles, and Hinglish text.\n- Graphics settings: Low, Medium, and High.\n- Auto-save feature. Continue your game right where you left off.\n\nPut on your headphones. Turn off the lights. And whatever you do, don't make a sound.", "icon": "275r348355_icon.png", "screenshots": ["275r348355_s0.jpg"], "download_url": "https://drive.usercontent.google.com/download?id=1IddZapTRZOIAeS6_wkweG-hNwdrrZO6l&export=download&confirm=t"}, {"id": "e5er252366", "name": "FunPlay Arena", "section": "Games", "category": "Games", "version": "1.0.0", "size_bytes": 27457071, "size": "26.2 MB", "min_android": "7.0", "package": "com.Simplefy.FunPlayArena", "tagline": "Free mini game collection with no ads.", "whats_new": "Play fun mini games anytime, anywhere — no ads, no limits, just fun!", "description": "Welcome to FunPlay Arena — your ultimate hub for exciting mini games! 🎮\nPlay multiple fun and addictive games in one place — racing, puzzles, action, and more — all designed for smooth performance on any mobile device.\n\n✅ Features:\n\n🎯 Collection of fun mini games\n\n🚫 No ads or hidden charges — 100% free\n\n🧠 Easy controls & fast gameplay\n\n🌈 Colorful and engaging UI\n\n📱 Works smoothly on all Android devices\n\n\nWhether you love racing, adventure, logic, or casual challenges, FunPlay Arena has something for everyone. Compete, score high, and have endless fun with just one app!\n\nLet the fun begin — Download FunPlay Arena now and start playing! ⚡", "icon": "e5er252366_icon.png", "screenshots": ["e5er252366_s0.jpg", "e5er252366_s1.jpg", "e5er252366_s2.jpg"], "download_url": "apk/FunPlay-Arena-1.0.0.apk"}, {"id": "6c6r341350", "name": "Klipora", "section": "Apps", "category": "AI", "version": "6.1", "size_bytes": 133097951, "size": "126.9 MB", "min_android": "7.0", "package": "com.viral.shortsmaker", "tagline": "Turn long videos into AI-selected captioned clips", "whats_new": "Klipora AI 6.1 — What’s New•Fixed false “new version available” notices and added reliable app version/build information to bug reports.•Added safer fallback clip selection when AI providers return temporary 429/503/no-answer errors.•Reduced transcription concurrency automatically on low-memory phones to prevent StreamProcessExtractor/out-of-memory crashes.•Improved YouTube messaging for ended live-stream replays and preserved existing age-restriction guidance.•Removed the experimental V6 quick-setup, dashboard, creator-preset, and history-search UI from the stable release.•Updated app identity to version 6.1 (version code 49).", "description": "Short: Turn long videos and podcasts into captioned Shorts, Square posts or Wide clips with AI.\n\nKlipora turns long videos into short clips for YouTube Shorts, Instagram Reels, posts and more. Paste a YouTube link or pick a video from your phone. Klipora finds the best moments, cuts them in the format you choose and adds captions that follow the speech word by word.\n\nHOW IT WORKS\n1. Paste a link or upload a video (podcasts, interviews, vlogs, streams).\n2. Choose how many shorts you want (1 to 5), a genre and a format.\n3. Klipora transcribes the speech, picks the strongest moments and renders the shorts on your phone.\n4. Watch, re-style, save to your gallery or share.\n\nFORMATS\n• 9:16 Shorts (default), 1:1 Square, 16:9 Wide.\n• Blurred background, crop or fit, in every format.\n• Captions, highlight box and progress bar are placed for each format; Caption Studio shows the exact frame.\n• Your format is remembered and saved with every project, so re-styling keeps it.\n• 480p, 720p or 1080p HD (1080x1920, 1080x1080, 1920x1080).\n\nSMART CLIP PICKING\n• Podcasts are detected automatically from the title and the conversation, even if you don't pick the Podcast genre.\n• Podcasts: when someone asks an interesting question, the short starts right at the question and runs till the answer ends.\n• Other videos: the AI picks the best self-contained moment.\n• Shorts end where the topic or story ends, up to 2 minutes, never mid-sentence.\n• Clips with abusive words are skipped unless one is clearly the most viral moment. Nothing is bleeped.\n\nAI FACE TRACKING (PODCASTS)\n• In 9:16 and 1:1 the frame follows the person who is speaking, like a camera operator.\n• Two or more people: Klipora works out who is talking from lip movement and the voice, and cuts cleanly to them. It does not flicker between people.\n• When two people talk back and forth and cannot both fit, it switches to split screen: one person on top, one at the bottom.\n• Smooth, steady camera: small head movements are ignored, and it follows the video's own camera cuts.\n• Runs entirely on your phone, with no upload.\n• 16:9 keeps the whole frame, so tracking isn't needed there.\n• Premium: one ad unlocks it for your next podcast; PRO makes it unlimited for 24 hours.\n\nWORD-SYNCED CAPTIONS\n• Hinglish (Roman), Hindi (Devanagari) or English.\n• Hinglish and Hindi show the words actually spoken; English is shown phrase by phrase.\n• The spoken word is highlighted for as long as it is said.\n\nCAPTION STUDIO\n• Ready-made styles, fonts and colours.\n• Drag the caption box anywhere with snap guides; resize with the corner handle.\n• Size, words per line, 1 or 2 lines, ALL CAPS, rounded highlight box, key-word highlight, progress bar.\n• Apply a style to one short or all of them.\n\nFAST\n• The audio download tries every YouTube route at once and fetches only a small audio stream.\n• Rendering keeps going in the background, using your phone's hardware video encoder.\n\nWHAT YOU NEED\nYour own free Google Gemini and Groq keys (the app shows how). Keys are stored encrypted on your phone. Internet is needed for the AI steps; cutting, face tracking and rendering happen on your phone.\n\nFREE AND PRO\nFree with ads. One short per video is free. More shorts, captions, 1080p, fast download and AI face tracking unlock by watching a short ad. 10 ads unlock all premium features for 24 hours.", "icon": "6c6r341350_icon.png", "screenshots": ["6c6r341350_s0.jpg", "6c6r341350_s1.jpg", "6c6r341350_s2.jpg", "6c6r341350_s3.jpg"], "download_url": "https://drive.usercontent.google.com/download?id=1mehcRDzix2P1Rp_k0lh9jPd7gnZvO_Rc&export=download&confirm=t"}, {"id": "13br337547", "name": "Capify AI", "section": "Apps", "category": "AI", "version": "1.0", "size_bytes": 100430362, "size": "95.8 MB", "min_android": "7.0", "package": "com.simplefy.subly", "tagline": "Generate and style synchronized captions for videos", "whats_new": "First release of Capify AI: word-synced captions in 29 languages, 10 styles, live preview with drag and resize, original-quality export, save to gallery.", "description": "Capify AI turns the speech in your video into clean, word-by-word captions and burns them right onto your video. Pick a video, choose a style, drag the captions exactly where you want them, and export in the original quality.\n• 10 caption styles (Hormozi, Beast, Karaoke, Highlight Box, Pill, Neon Glow, Clean, Minimal, One Word, Desi Bold)\n• 29 languages incl. Hindi, Hinglish and English\n• Word-synced highlighting, ALL CAPS, key-word highlight, progress bar\n• Drag, resize and pinch the captions on a live preview\n• Captions are made on your phone; your video never leaves it\n• One free video every day; more with a short ad, or unlock everything for 24 hours after 10 ads", "icon": "13br337547_icon.png", "screenshots": ["13br337547_s0.jpg", "13br337547_s1.jpg", "13br337547_s2.jpg"], "download_url": "apk/Capify-AI-1.0.apk"}, {"id": "556r342072", "name": "TubeVolt-Yt Downloader", "section": "Apps", "category": "Tools", "version": "1.0.0", "size_bytes": 109020185, "size": "104.0 MB", "min_android": "7.0", "package": "com.simplefy.flixora", "tagline": "Download videos and audio for offline playback.", "whats_new": "What's New (v1.0.0)\nInitial release of TubeVolt — Download • Watch • Enjoy\nUltra-fast multi-thread video (MP4) and audio (MP3) downloads with quick processing\nTrue pause & resume support with automatic link refresh\nMulti-language audio track selection & direct Share-to-Download support\nBuilt-in HD video & audio player with gesture controls and Dark/Light themes", "description": "TubeVolt is a fast, lightweight video downloader and offline media manager built for smooth everyday saving and playback. Paste a link, browse directly inside the app, or share from your favorite video app to save videos in MP4 or extract crisp MP3 audio in seconds.\nKey Features:\nHigh-Speed Multi-Thread Downloads: Accelerates downloads using parallel connections for fast, reliable saving.\nFlexible Quality & Formats: Choose from 4K, 1080p, 720p, and lower MP4 resolutions, or save high-quality MP3 audio (128–320 kbps).\nMulti-Language Audio Tracks: Pick your preferred audio language when a video includes multiple dubbed tracks.\nTrue Pause & Resume: Pause large downloads anytime and resume later from the exact point you left off—without losing progress or data.\nBackground Downloading: Keep downloading smoothly while switching apps or locking your screen, with customizable download limits.\nBuilt-In Pro Media Player: Watch saved videos and listen to MP3 tracks offline with swipe gestures for brightness and volume, double-tap seek, and 2x hold speed.\nClean Library & Custom Storage: Search, sort, rename, share, or save files to your preferred folder with Dark, Light, and System themes.\nNotice: TubeVolt is intended only for personal, lawful use with content you own or have permission to download. Users are responsible for complying with copyright laws and third-party terms of service.", "icon": "556r342072_icon.png", "screenshots": ["556r342072_s0.jpg", "556r342072_s1.jpg", "556r342072_s2.jpg"], "download_url": "https://drive.usercontent.google.com/download?id=1DqmEdgKbKmSzwMRMua_ZPeBuzmBdVy9f&export=download&confirm=t"}, {"id": "030r329283", "name": "FastShare", "section": "Apps", "category": "Tools", "version": "1.1", "size_bytes": 15707952, "size": "15.0 MB", "min_android": "7.0", "package": "com.fastshare.transfer", "tagline": "Offline peer-to-peer file transfer tool.", "whats_new": "File Sharing Speed Increase 🔥\n\nBetter Ui And Better Smooth Animations 💪", "description": "Fast Share is a powerful and easy-to-use file sharing app that lets you transfer files at lightning speed without using mobile data or internet. Share photos, videos, apps, documents, and more in just a few seconds.\n⚡ Key Features\n🚀 Ultra-Fast File Transfer\nTransfer files much faster than traditional Bluetooth. Send large files in seconds without waiting.\n📶 No Internet Required\nFast Share works completely offline using local device connectivity, so you don’t need Wi-Fi or mobile data.\n📂 Supports All File Types\nShare photos, videos, music, documents, APK files, and large files with no size restrictions.\n🔒 Secure & Private Sharing\nYour files are transferred directly between devices, ensuring your data stays private and secure.\n📱 Simple and Clean Interface\nDesigned with a modern and user-friendly interface so anyone can use the app easily.\n🔄 How to Use\nOpen Fast Share\nTap Send or Receive\nSelect the files you want to share\nConnect with another device and start transferring instantly\nFile sharing has never been this simple.\n💡 Why Choose Fast Share?\nHigh-speed offline sharing\nNo cables, no internet required\nSmooth and lightweight performance\nQuick setup with easy controls\nFast Share is the perfect solution for fast, reliable, and hassle-free file transfers.", "icon": "030r329283_icon.png", "screenshots": ["030r329283_s0.jpg", "030r329283_s1.jpg", "030r329283_s2.jpg"], "download_url": "apk/FastShare-1.1.apk"}, {"id": "ee9r291255", "name": "Kwai Downloader Pro", "section": "Apps", "category": "Tools", "version": "1.0", "size_bytes": 15007653, "size": "14.3 MB", "min_android": "7.0", "package": "com.kuaishow.downloader", "tagline": "Download Kuaishou videos in HD quality fast.", "whats_new": "Version 1.0.0\nInitial release\nFast HD video downloading\nImproved download stability\nSimple and clean user interface\nBetter video management\nPerformance optimizations and bug fixes", "description": "Kuaishou Video Downloader is a fast and easy-to-use app that helps you save your favorite Kuaishou videos directly to your device.\nFeatures:\n✔ Download videos in high quality (HD)\n✔ Fast download speed\n✔ Easy-to-use interface\n✔ Built-in video player\n✔ Manage downloaded videos easily\n✔ Share videos with friends\n✔ Lightweight and smooth performance\n✔ Save videos to your gallery\nHow to Use:\nOpen Kuaishou and copy the video link.\nPaste the link into the app.\nTap the Download button.\nEnjoy your saved video offline.\nDisclaimer:\nThis app is not affiliated with or endorsed by Kuaishou. Users are responsible for ensuring they have the right to download and use any content. Please respect copyright and content creators' rights.", "icon": "ee9r291255_icon.png", "screenshots": ["ee9r291255_s0.jpg", "ee9r291255_s1.jpg", "ee9r291255_s2.jpg"], "download_url": "apk/Kwai-Downloader-Pro-1.0.apk"}, {"id": "8d2r272564", "name": "WalkieTalkie", "section": "Apps", "category": "Communication", "version": "1.0", "size_bytes": 5363089, "size": "5.1 MB", "min_android": "8.0", "package": "com.walkietalkie.voicechat", "tagline": "Simple push-to-talk voice chat for groups.", "whats_new": "• Added support for up to 10 people in one room\n• Improved voice chat stability\n• Faster room connection\n• Minor bug fixes and performance improvements", "description": "WalkieTalkie – Simple and Fast Voice Chat App\nWalkieTalkie is a simple and fast voice communication app that allows you to talk with friends like a real walkie talkie. Just create a room, share the room code, and start talking instantly.\nThe app is designed for quick and easy communication without complicated setup. Simply log in, create or join a room, press the talk button, and start your voice conversation.\nMain Features\n• Google Sign-In for secure login\n• Create Room with a unique code\n• Join Room using a room code\n• Push-to-Talk voice communication\n• Real-time voice chat\n• Support for up to 10 people in one room\n• Simple and clean user interface\n• Fast and lightweight app\nWalkieTalkie makes it easy to stay connected with friends, family, and teammates.", "icon": "8d2r272564_icon.png", "screenshots": ["8d2r272564_s0.jpg", "8d2r272564_s1.jpg", "8d2r272564_s2.jpg"], "download_url": "apk/WalkieTalkie-1.0.apk"}, {"id": "024r268957", "name": "SecureApp", "section": "Apps", "category": "Tools", "version": "2.2", "size_bytes": 1952073, "size": "1.9 MB", "min_android": "5.0", "package": "com.securepin.lockapp", "tagline": "Lock apps with PIN and capture intruders", "whats_new": "🚀 New Features Added\n\n• Improved Uninstall Protection\n• Stronger Lock Screen Security\n• Screenshot Protection Enabled\n• Optimized App Performance\n• Bug fixes & UI improvements\n\nSecurity upgraded to next level!", "description": "Ultra App Lock is a powerful and professional security app designed to protect your private apps with advanced PIN protection and smart intruder detection.\n\nWith a modern and smooth interface, Ultra App Lock ensures your apps stay secure from unauthorized access.\n\n🔐 MAIN FEATURES:\n\n• Secure PIN Lock system\n• First-time PIN setup protection\n• App cannot open without authentication\n• Intruder Selfie – Automatically captures photo when wrong PIN is entered\n• Private In-App Gallery for intruder photos\n• Date & Time stamp on every captured photo\n• Delete photos anytime inside the app\n• Screenshot protection on lock screen\n• Uninstall Protection (Device Admin Security)\n• Professional UI with smooth animations\n• Works on Android 13–15\n\n🛡 Uninstall Protection:\nWhen enabled, the app cannot be removed without disabling security first.\n\n📸 Intruder Detection:\nIf someone enters wrong PIN, their photo is secretly captured and saved inside the app (not visible in phone gallery).\n\n⚡ Lightweight, Fast & Secure.\n\nProtect your privacy like a pro.\nDownload now and secure your apps instantly!", "icon": "024r268957_icon.png", "screenshots": ["024r268957_s0.jpg", "024r268957_s1.jpg", "024r268957_s2.jpg"], "download_url": "apk/SecureApp-2.2.apk"}, {"id": "28ar268953", "name": "Calculator", "section": "Apps", "category": "Tools", "version": "1.0", "size_bytes": 1067078, "size": "1.0 MB", "min_android": "5.0", "package": "com.smart.calculator.vault", "tagline": "Secret calculator vault to hide private photos and videos.", "whats_new": "✨ Added Advanced Video Player\n✨ Added Real Loading System for Hide/Unhide\n✨ Added Change Password in Settings\n✨ Improved Thumbnail UI with Play Overlay\n✨ Performance Improvements\n✨ Bug Fixes & Stability Enhancements", "description": "🔐 Smart Calculator Vault – Hide Photos & Videos Securely\nSmart Calculator Vault ek powerful privacy app hai jo normal calculator ki tarah dikhta hai lekin andar se ek secure vault hai.\nApni private photos aur videos ko hide karein bina kisi ko pata chale.\n🔒 Key Features:\n✔ Hide Unlimited Photos & Videos\n✔ Advanced Video Player with Seek Control\n✔ Thumbnail Preview with Play Overlay\n✔ Change Password Option\n✔ Real Loading Animation While Hiding Files\n✔ Secure Internal Media Viewer\n✔ Screenshot Protection Enabled\n✔ Clean Premium Dark UI\n🎥 Advanced Video Player\nFull screen playback\nSeek forward & backward\nSmooth controls\nAuto play\nSecure playback inside app\n🖼 Secure Photo Viewer\nFull screen preview\nNo external gallery access\nProtected from screenshots\n🛡 100% Private\nFiles remain hidden inside vault\nNo external cloud usage\nNo data shared", "icon": "28ar268953_icon.png", "screenshots": ["28ar268953_s0.jpg", "28ar268953_s1.jpg", "28ar268953_s2.jpg"], "download_url": "apk/Calculator-1.0.apk"}, {"id": "52dr241311", "name": "Tap Counter", "section": "Apps", "category": "Games", "version": "1.2.0", "size_bytes": 11757103, "size": "11.2 MB", "min_android": "7.0", "package": "com.sakib.TapCounter", "tagline": "Count taps with a simple counter", "whats_new": "Ads Run", "description": "tap Counter", "icon": "52dr241311_icon.png", "screenshots": [], "download_url": "apk/Tap-Counter-1.2.0.apk"}]entById(id); }
+        function all(sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); }
+
+        /* Catalog data, inline in the page (no network) */
+        var data = [];
+        try { data = JSON.parse(($("catalog").textContent || "").trim() || "[]"); } catch (e) { data = []; }
+        var byId = {};
+        data.forEach(function (d) { byId[d.id] = d; });
+        if (data.length) {
+          $("x-n-games").textContent = data.filter(function (d) { return d.section === "Games"; }).length;
+          $("x-n-apps").textContent = data.filter(function (d) { return d.section === "Apps"; }).length;
+        }
+
+        /* Reveal on scroll */
+        var reveals = all(".x-reveal");
+        if (!("IntersectionObserver" in window) || reduced()) {
+          reveals.forEach(function (el) { el.classList.add("is-in"); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+            });
+          }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+          reveals.forEach(function (el) { io.observe(el); });
+        }
+
+        /* Ripple on press */
+        doc.addEventListener("pointerdown", function (e) {
+          if (reduced()) return;
+          var b = e.target.closest && e.target.closest(".x-btn, .x-dl");
+          if (!b) return;
+          var r = b.getBoundingClientRect(), size = Math.max(r.width, r.height) * 2;
+          var s = doc.createElement("span");
+          s.className = "x-ripple";
+          s.style.width = s.style.height = size + "px";
+          s.style.left = e.clientX - r.left - size / 2 + "px";
+          s.style.top = e.clientY - r.top - size / 2 + "px";
+          b.appendChild(s);
+          setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 650);
+        }, { passive: true });
+
+        /* Download buttons: native download, never prevented; a short confirmation state */
+        var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 10 17l9-10"/></svg>';
+        function wireDl(a) {
+          var orig = a.innerHTML;
+          a.setAttribute("data-orig", orig);
+          a.addEventListener("click", function (e) {
+            e.stopPropagation();
+            if (a.classList.contains("is-done")) return;
+            a.classList.add("is-done");
+            a.innerHTML = CHECK + "<span>Downloading… check your notifications</span>";
+            a.setAttribute("aria-live", "polite");
+            setTimeout(function () { a.innerHTML = orig; a.classList.remove("is-done"); a.removeAttribute("aria-live"); }, 3000);
+          });
+        }
+        all(".x-dl").forEach(wireDl);
+
+        /* Search */
+        var q = $("x-q"), empty = $("x-empty"), secs = [$("games"), $("apps")];
+        function filter() {
+          var term = q.value.trim().toLowerCase(), total = 0;
+          body.classList.toggle("x-searching", !!term);
+          secs.forEach(function (sec) {
+            var n = 0;
+            all(".x-card", sec).forEach(function (c) {
+              var hit = !term || c.getAttribute("data-search").indexOf(term) > -1;
+              c.hidden = !hit;
+              if (hit) { n++; c.classList.add("is-in"); }
+            });
+            sec.hidden = n === 0;
+            total += n;
+          });
+          empty.hidden = total > 0;
+        }
+        q.addEventListener("input", filter);
+        q.addEventListener("keydown", function (e) { if (e.key === "Enter") q.blur(); });
+
+        /* Detail sheet */
+        var modal = $("x-modal"), sheet = modal.querySelector(".x-sheet"), bank = $("x-bank"), gal = $("x-m-gal");
+        var desc = $("x-m-desc"), more = $("x-m-more");
+        var isOpen = false, opener = null, hideTimer = null, current = null;
+
+        function setReadMore() {
+          desc.classList.remove("is-clamped");
+          more.hidden = true;
+          if (desc.scrollHeight > 300) {
+            desc.classList.add("is-clamped");
+            more.hidden = false;
+            more.textContent = "Read more";
+            more.setAttribute("aria-expanded", "false");
+          }
+        }
+        more.addEventListener("click", function () {
+          var open = desc.classList.toggle("is-clamped") === false;
+          more.textContent = open ? "Show less" : "Read more";
+          more.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+
+        function returnGallery() {
+          all("[data-for]", gal).forEach(function (g) { bank.appendChild(g); });
+        }
+
+        function openModal(id, from) {
+          var d = byId[id];
+          var card = doc.querySelector('.x-card[data-id="' + id + '"]');
+          if (!d || !card) return;
+          clearTimeout(hideTimer);
+          returnGallery();
+          current = id;
+          opener = from || null;
+
+          var icon = card.querySelector(".x-icon").cloneNode(true);
+          icon.className = "x-icon x-icon--lg";
+          icon.removeAttribute("loading");
+          icon.width = 76; icon.height = 76;
+          $("x-m-icon").replaceChildren ? $("x-m-icon").replaceChildren(icon) : ($("x-m-icon").innerHTML = "", $("x-m-icon").appendChild(icon));
+
+          $("x-m-name").textContent = d.name;
+          $("x-m-tag").textContent = d.tagline;
+          $("x-m-ver").textContent = d.version;
+          $("x-m-size").textContent = d.size;
+          $("x-m-cat").textContent = d.category;
+          $("x-m-and").textContent = "Android " + d.min_android + "+";
+
+          var src = card.querySelector(".x-dl");
+          var dl = src.cloneNode(true);
+          dl.classList.remove("is-done");
+          dl.removeAttribute("aria-live");
+          dl.innerHTML = src.getAttribute("data-orig");
+          wireDl(dl);
+          var slot = $("x-m-dl");
+          slot.innerHTML = "";
+          slot.appendChild(dl);
+
+          var shots = bank.querySelector('[data-for="' + id + '"]');
+          if (shots && d.screenshots && d.screenshots.length) {
+            gal.appendChild(shots);
+            gal.hidden = false;
+            gal.scrollLeft = 0;
+          } else {
+            gal.hidden = true;
+          }
+
+          $("x-m-new").textContent = d.whats_new;
+          $("x-m-desc-text").textContent = d.description;
+
+          modal.hidden = false;
+          sheet.scrollTop = 0;
+          setReadMore();
+          root.classList.add("x-lock");
+          void modal.offsetWidth;
+          modal.classList.add("is-open");
+          isOpen = true;
+          try { history.pushState({ xModal: id }, "", ""); } catch (e) {}
+          var close = modal.querySelector(".x-close");
+          try { close.focus({ preventScroll: true }); } catch (e) { close.focus(); }
+        }
+
+        function closeModal() {
+          if (!isOpen) return;
+          isOpen = false;
+          modal.classList.remove("is-open");
+          root.classList.remove("x-lock");
+          hideTimer = setTimeout(function () {
+            modal.hidden = true;
+            returnGallery();
+          }, reduced() ? 0 : 360);
+          if (opener && opener.focus) { try { opener.focus({ preventScroll: true }); } catch (e) { opener.focus(); } }
+        }
+
+        function requestClose() {
+          if (history.state && history.state.xModal) history.back();
+          else closeModal();
+        }
+
+        window.addEventListener("popstate", function () { if (isOpen) closeModal(); });
+        try { if (history.state && history.state.xModal) history.replaceState(null, "", ""); } catch (e) {}
+
+        all(".x-card").forEach(function (card) {
+          card.addEventListener("click", function (e) {
+            if (e.target.closest(".x-dl")) return;
+            openModal(card.getAttribute("data-id"), card.querySelector(".x-card__open"));
+          });
+        });
+        all("[data-open]").forEach(function (b) {
+          b.addEventListener("click", function () { openModal(b.getAttribute("data-open"), b); });
+        });
+        all("[data-close]", modal).forEach(function (el) {
+          el.addEventListener("click", function (e) { e.stopPropagation(); requestClose(); });
+        });
+
+        doc.addEventListener("keydown", function (e) {
+          if (!isOpen) return;
+          if (e.key === "Escape") { e.preventDefault(); requestClose(); return; }
+          if (e.key === "Tab") {
+            var f = all('a[href], button:not([hidden]), [tabindex="0"]', sheet).filter(function (el) { return !el.closest("[hidden]") && el.offsetParent !== null; });
+            if (!f.length) return;
+            var first = f[0], last = f[f.length - 1];
+            if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
